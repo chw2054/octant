@@ -4,14 +4,15 @@ SPDX-License-Identifier: Apache-2.0 -->
 <div
   class="status-view"
   mwlResizable
+  #resizableEl="mwlResizable"
   [ngStyle]="style"
   [resizeCursors]="{ topOrBottom: 'ns-resize' }"
   [enableGhostResize]="true"
-  [resizeEdges]="{ top: true }"
   [@SlideInOutAnimation]="animationState"
   (resizeEnd)="onResizeTop($event)"
   (window:resize)="onResize($event)"
 >
+  <div mwlResizeHandle [resizableContainer]="resizableEl" [resizeEdges]="{ top: true }" style="cursor: ns-resize; height: 4px; position: absolute; top: 0; left: 0; right: 0;"></div>
   <a class="status-view--trigger" (click)="slide()">
     <clr-icon shape="angle" [class]="animationState"></clr-icon>
   </a>

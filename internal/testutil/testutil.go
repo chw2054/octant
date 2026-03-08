@@ -7,7 +7,6 @@ package testutil
 
 import (
 	"bytes"
-	"io/ioutil"
 	"os"
 	"path/filepath"
 	"testing"
@@ -26,7 +25,7 @@ import (
 // LoadObjectFromFile loads a file from the `testdata` directory. It will
 // assign it a `default` namespace if one is not set.
 func LoadObjectFromFile(t *testing.T, objectFile string) runtime.Object {
-	data, err := ioutil.ReadFile(filepath.Join("testdata", objectFile))
+	data, err := os.ReadFile(filepath.Join("testdata", objectFile))
 	require.NoError(t, err)
 
 	object, _, err := scheme.Codecs.UniversalDeserializer().Decode(data, nil, nil)
@@ -44,7 +43,7 @@ func LoadObjectFromFile(t *testing.T, objectFile string) runtime.Object {
 
 // LoadTestData loads a file in the testdata directory.
 func LoadTestData(t *testing.T, fileName string) []byte {
-	data, err := ioutil.ReadFile(filepath.Join("testdata", fileName))
+	data, err := os.ReadFile(filepath.Join("testdata", fileName))
 	require.NoError(t, err)
 
 	// strip carriage returns for Widows
@@ -80,7 +79,7 @@ func LoadUnstructuredFromFile(t *testing.T, objectFile string) *unstructured.Uns
 // LoadTypedObjectFromFile loads a file from the `testdata` directory. It will
 // assign it a `default` namespace if one is not set.
 func LoadTypedObjectFromFile(t *testing.T, objectFile string, into runtime.Object) {
-	data, err := ioutil.ReadFile(filepath.Join("testdata", objectFile))
+	data, err := os.ReadFile(filepath.Join("testdata", objectFile))
 	require.NoError(t, err)
 
 	gvk := into.GetObjectKind().GroupVersionKind()

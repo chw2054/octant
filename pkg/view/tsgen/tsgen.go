@@ -16,7 +16,6 @@ import (
 	"go/format"
 	"go/parser"
 	"go/token"
-	"io/ioutil"
 	"log"
 	"os"
 	"os/exec"
@@ -87,7 +86,7 @@ func (tg *TSGen) Names(source string) ([]string, error) {
 // Reflect reflects on list of components. It generates a temporary binary and runs that to
 // get type information for components.
 func (tg *TSGen) Reflect(names []string) (*Model, error) {
-	dir, err := ioutil.TempDir(".", "reflect")
+	dir, err := os.MkdirTemp(".", "reflect")
 	if err != nil {
 		return nil, err
 	}
@@ -105,7 +104,7 @@ func (tg *TSGen) Reflect(names []string) (*Model, error) {
 
 	reflectProgram := filepath.Join(dir, "reflect.go")
 
-	if err := ioutil.WriteFile(reflectProgram, b, 0666); err != nil {
+	if err := os.WriteFile(reflectProgram, b, 0666); err != nil {
 		return nil, fmt.Errorf("create reflect program: %w", err)
 	}
 
@@ -346,5 +345,5 @@ func (sc stageControl) write(fn stageGenFunc, dest string) error {
 		return err
 	}
 
-	return ioutil.WriteFile(dest, b, 0644)
+	return os.WriteFile(dest, b, 0644)
 }

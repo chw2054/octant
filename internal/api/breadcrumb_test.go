@@ -6,7 +6,7 @@
 package api_test
 
 import (
-	"io/ioutil"
+	"os"
 	"path/filepath"
 	"testing"
 
@@ -94,7 +94,7 @@ func Test_NavigationFromPathNamespace(t *testing.T) {
 			expectedItems: 0,
 		},
 	}
-	data, err := ioutil.ReadFile(filepath.Join("testdata", "namespace_navigation.json"))
+	data, err := os.ReadFile(filepath.Join("testdata", "namespace_navigation.json"))
 	require.NoError(t, err)
 	var namespaceNavigation []navigation.Navigation
 
@@ -190,7 +190,7 @@ func Test_NavigationFromPathCluster(t *testing.T) {
 			expectedItems: 0,
 		},
 	}
-	data, err := ioutil.ReadFile(filepath.Join("testdata", "cluster_navigation.json"))
+	data, err := os.ReadFile(filepath.Join("testdata", "cluster_navigation.json"))
 	require.NoError(t, err)
 	var namespaceNavigation []navigation.Navigation
 
@@ -283,7 +283,7 @@ func Test_CreateNavigationBreadcrumbNamespace(t *testing.T) {
 			expectedItems: 0,
 		},
 	}
-	data, err := ioutil.ReadFile(filepath.Join("testdata", "namespace_navigation.json"))
+	data, err := os.ReadFile(filepath.Join("testdata", "namespace_navigation.json"))
 	require.NoError(t, err)
 	var namespaceNavigation []navigation.Navigation
 
@@ -371,7 +371,7 @@ func Test_CreateNavigationBreadcrumbCluster(t *testing.T) {
 			expectedItems: 0,
 		},
 	}
-	data, err := ioutil.ReadFile(filepath.Join("testdata", "cluster_navigation.json"))
+	data, err := os.ReadFile(filepath.Join("testdata", "cluster_navigation.json"))
 	require.NoError(t, err)
 	var namespaceNavigation []navigation.Navigation
 
@@ -393,7 +393,7 @@ func Test_CreateNavigationBreadcrumbCluster(t *testing.T) {
 }
 
 func Test_CreateNavigationBreadcrumbApplications(t *testing.T) {
-	data, err := ioutil.ReadFile(filepath.Join("testdata", "application_navigation.json"))
+	data, err := os.ReadFile(filepath.Join("testdata", "application_navigation.json"))
 	require.NoError(t, err)
 	var namespaceNavigation []navigation.Navigation
 

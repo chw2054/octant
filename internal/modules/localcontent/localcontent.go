@@ -8,7 +8,6 @@ package localcontent
 import (
 	"context"
 	"fmt"
-	"io/ioutil"
 	"os"
 	"path"
 	"path/filepath"
@@ -123,7 +122,7 @@ func (l *LocalContent) walk(fn walkFn) error {
 		return errors.New("walkFn is nil")
 	}
 
-	fis, err := ioutil.ReadDir(l.root)
+	fis, err := os.ReadDir(l.root)
 	if err != nil {
 		return errors.Wrapf(err, "read %s", l.root)
 	}

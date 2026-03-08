@@ -67,11 +67,9 @@ function createWindow(): BrowserWindow {
     height: size.height,
     title: '',
     webPreferences: {
-      nodeIntegration: true,
-      webSecurity: false,
-      allowRunningInsecureContent: true,
-      contextIsolation: false, // false if you want to run 2e2 test with Spectron
-      enableRemoteModule: true, // true if you want to run 2e2 test  with Spectron or use remote module in renderer context (ie. Angular)
+      nodeIntegration: false,
+      contextIsolation: true,
+      preload: path.join(__dirname, 'electron', 'preload.js'),
     },
   };
 
@@ -123,9 +121,9 @@ function createWindow(): BrowserWindow {
   }
 );
 
-  win.webContents.on('new-window', (event, url: string) => {
-    event.preventDefault();
+  win.webContents.setWindowOpenHandler(({ url }) => {
     shell.openExternal(url);
+    return { action: 'deny' };
   });
 
   win.on('close', event => {
@@ -227,8 +225,15 @@ try {
   });
 
   app.on('ready', async () => {
-    const getPort = require('get-port');
-    const port = await getPort();
+    const net = require('net');
+    const port: number = await new Promise((resolve, reject) => {
+      const srv = net.createServer();
+      srv.listen(0, () => {
+        const p = srv.address().port;
+        srv.close(() => resolve(p));
+      });
+      srv.on('error', reject);
+    });
     startBinary(port);
     const w = createWindow();
     w.webContents.on('dom-ready', () => {

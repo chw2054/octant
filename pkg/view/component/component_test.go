@@ -6,7 +6,7 @@
 package component
 
 import (
-	"io/ioutil"
+	"os"
 	"path/filepath"
 	"testing"
 
@@ -18,7 +18,7 @@ import (
 )
 
 func TestMetadata_UnmarshalJSON(t *testing.T) {
-	data, err := ioutil.ReadFile(filepath.Join("testdata", "metadata.json"))
+	data, err := os.ReadFile(filepath.Join("testdata", "metadata.json"))
 	require.NoError(t, err)
 
 	got := Metadata{}

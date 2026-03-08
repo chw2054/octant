@@ -4,33 +4,35 @@
  */
 
 import { Injectable } from '@angular/core';
-import { ipcRenderer, webFrame } from 'electron';
-import * as childProcess from 'child_process';
-import * as fs from 'fs';
 import { PreferencesService } from '../preferences/preferences.service';
+
+declare global {
+  interface Window {
+    octantElectron?: {
+      onPortMessage: (callback: (port: number) => void) => void;
+      onOpenPreferences: (callback: () => void) => void;
+      sendPreferencesChanged: () => void;
+      storeGet: (key: string, defaultValue?: any) => any;
+      storeSet: (key: string, value: any) => void;
+      platform: string;
+      isElectron: boolean;
+    };
+  }
+}
 
 @Injectable({
   providedIn: 'root',
 })
 export class ElectronService {
-  ipcRenderer: typeof ipcRenderer;
-  webFrame: typeof webFrame;
-  childProcess: typeof childProcess;
-  fs: typeof fs;
-
   public portNumber: number;
+
   constructor(private preferencesService: PreferencesService) {
     if (this.isElectron()) {
-      this.ipcRenderer = window.require('electron').ipcRenderer;
-      this.webFrame = window.require('electron').webFrame;
-      this.childProcess = window.require('child_process');
-      this.fs = window.require('fs');
-
-      this.ipcRenderer.once('port-message', (event, message) => {
-        this.portNumber = message;
+      window.octantElectron.onPortMessage((port: number) => {
+        this.portNumber = port;
       });
 
-      this.ipcRenderer.on('openPreferences', () => {
+      window.octantElectron.onOpenPreferences(() => {
         if (!this.preferencesService.preferencesOpened.value) {
           this.preferencesService.preferencesOpened.next(true);
         }
@@ -38,37 +40,24 @@ export class ElectronService {
     }
   }
 
-  /**
-   * Returns true if electron is detected
-   */
   isElectron(): boolean {
     return this.preferencesService.isElectron();
   }
 
-  /**
-   * Returns the random port number from electron main process
-   */
   port(): number {
     return this.portNumber;
   }
 
-  /**
-   * Returns the platform.
-   *   * Returns linux, darwin, or win32 for those platforms
-   *   * Returns unknown if the platform is not linux, darwin, or win32
-   *   * Returns a blank string is electron is not detected
-   *
-   */
   platform(): string {
     if (!this.isElectron()) {
       return '';
     }
-
-    switch (process.platform) {
+    const p = window.octantElectron.platform;
+    switch (p) {
       case 'linux':
       case 'darwin':
       case 'win32':
-        return process.platform;
+        return p;
       default:
         return 'unknown';
     }

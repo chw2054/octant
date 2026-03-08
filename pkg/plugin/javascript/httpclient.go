@@ -8,7 +8,7 @@ package javascript
 import (
 	"bytes"
 	"fmt"
-	"io/ioutil"
+	"io"
 	"net/http"
 	"time"
 
@@ -66,7 +66,7 @@ func (h *httpClient) httpGet(c goja.FunctionCall) (goja.Callable, []byte, error)
 	defer func() {
 		_ = r.Body.Close()
 	}()
-	response, err := ioutil.ReadAll(r.Body)
+	response, err := io.ReadAll(r.Body)
 	return callback, response, err
 }
 

@@ -22,7 +22,7 @@ import { isEqual } from 'lodash';
 import { Subscription } from 'rxjs';
 import { LoadingService } from 'src/app/modules/shared/services/loading/loading.service';
 import { OverlayScrollbarsComponent } from 'overlayscrollbars-ngx';
-import OverlayScrollbars from 'overlayscrollbars';
+import { PartialOptions } from 'overlayscrollbars';
 
 @Component({
   selector: 'app-overview',
@@ -48,16 +48,7 @@ export class ContentComponent implements OnInit, OnDestroy {
   private loadingSubscription: Subscription;
   public showSpinner = false;
   currentPath = '';
-  // https://github.com/KingSora/OverlayScrollbars/issues/257
-  options: OverlayScrollbars.Options = {
-    callbacks: {
-      onScroll: () => {
-        this.contentService.setScrollPos(
-          this.contentScrollbar.osInstance().scroll().position.y
-        );
-      },
-    },
-  };
+  options: PartialOptions = {};
 
   constructor(
     private router: Router,

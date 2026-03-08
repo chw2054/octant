@@ -11,7 +11,7 @@ import {
   NavigationChild,
 } from '../../../sugarloaf/models/navigation';
 import { ContentService } from '../content/content.service';
-import { NavigationEnd, Router, RouterEvent } from '@angular/router';
+import { NavigationEnd, Router } from '@angular/router';
 import { filter } from 'rxjs/operators';
 import { LoadingService } from '../loading/loading.service';
 import { ClarityIcons } from '@cds/core/icon';
@@ -73,7 +73,7 @@ export class NavigationService {
 
     router.events
       .pipe(filter(e => e instanceof NavigationEnd))
-      .subscribe((event: RouterEvent) => {
+      .subscribe((event: NavigationEnd) => {
         this.loadingService.requestComplete.next(false);
         this.activeUrl.next(event.url);
         this.updateLastSelection();

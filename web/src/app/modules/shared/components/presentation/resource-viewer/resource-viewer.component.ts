@@ -17,7 +17,7 @@ import {
   Node,
   ResourceViewerView,
 } from 'src/app/modules/shared/models/content';
-import { ElementsDefinition, Stylesheet } from 'cytoscape';
+import { ElementsDefinition, StylesheetCSS } from 'cytoscape';
 import { AbstractViewComponent } from '../../abstract-view/abstract-view.component';
 import { ELEMENTS_STYLE, ELEMENTS_STYLE_DARK } from './octant.style';
 import { Router } from '@angular/router';
@@ -74,7 +74,7 @@ export class ResourceViewerComponent
 
   zoom = defaultZoom;
 
-  style: Stylesheet[] = ELEMENTS_STYLE;
+  style: StylesheetCSS[] = ELEMENTS_STYLE;
   graphData: ElementsDefinition;
 
   constructor(

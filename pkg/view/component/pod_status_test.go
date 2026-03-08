@@ -7,7 +7,7 @@ package component
 
 import (
 	"fmt"
-	"io/ioutil"
+	"os"
 	"path/filepath"
 	"testing"
 
@@ -37,7 +37,7 @@ func Test_PodStatus_Marshal(t *testing.T) {
 
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
-			expected, err := ioutil.ReadFile(filepath.Join("testdata", tc.expectedFile))
+			expected, err := os.ReadFile(filepath.Join("testdata", tc.expectedFile))
 			require.NoError(t, err)
 
 			got, err := json.Marshal(tc.input)

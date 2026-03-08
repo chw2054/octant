@@ -6,7 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 package component
 
 import (
-	"io/ioutil"
+	"os"
 	"path"
 	"testing"
 
@@ -64,7 +64,7 @@ func Test_ResourceViewer_Marshal(t *testing.T) {
 						},
 						"8682460a-29b5-11e9-b356-42010a8000e5": Node{
 							Name:       "nginx-deployment-56c74bb7cd",
-							APIVersion: "extensions/v1beta1",
+							APIVersion: "apps/v1",
 							Kind:       "ReplicaSet",
 							Status:     "ok",
 							Path:       NewLink("", "nginx-deployment-56c74bb7cd", "/overview/namespace/default/workloads/replica-sets/nginx-deployment-56c74bb7cd"),
@@ -92,7 +92,7 @@ func Test_ResourceViewer_Marshal(t *testing.T) {
 				t.Fatalf("Unexpected error: %v", err)
 			}
 
-			expected, err := ioutil.ReadFile(path.Join("testdata", tc.expectedPath))
+			expected, err := os.ReadFile(path.Join("testdata", tc.expectedPath))
 			require.NoError(t, err, "reading test fixtures")
 			assert.JSONEq(t, string(expected), string(actual))
 		})

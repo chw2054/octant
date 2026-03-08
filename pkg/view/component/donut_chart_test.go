@@ -6,7 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 package component_test
 
 import (
-	"io/ioutil"
+	"os"
 	"path/filepath"
 	"testing"
 
@@ -34,7 +34,7 @@ func Test_Donut_Legacy_Chart(t *testing.T) {
 	got, err := donut.MarshalJSON()
 	require.NoError(t, err)
 
-	expected, err := ioutil.ReadFile(filepath.Join("testdata", "donut.json"))
+	expected, err := os.ReadFile(filepath.Join("testdata", "donut.json"))
 	require.NoError(t, err)
 
 	assert.JSONEq(t, string(expected), string(got))
@@ -74,7 +74,7 @@ func Test_Donut_Chart_With_Colors(t *testing.T) {
 	got, err := donut.MarshalJSON()
 	require.NoError(t, err)
 
-	expected, err := ioutil.ReadFile(filepath.Join("testdata", "donut_with_colors.json"))
+	expected, err := os.ReadFile(filepath.Join("testdata", "donut_with_colors.json"))
 	require.NoError(t, err)
 
 	assert.JSONEq(t, string(expected), string(got))

@@ -13,8 +13,7 @@ import (
 )
 
 const (
-	crdAPIVersionV1beta1 = "apiextensions.k8s.io/v1beta1"
-	crdAPIVersionV1      = "apiextensions.k8s.io/v1"
+	crdAPIVersionV1 = "apiextensions.k8s.io/v1"
 )
 
 type CustomResourceDefinitionPrinterColumn struct {
@@ -70,18 +69,6 @@ func (crd *CustomResourceDefinitionTool) Versions() ([]string, error) {
 	switch apiVersion := crd.object.GetAPIVersion(); apiVersion {
 	case crdAPIVersionV1:
 		return crd.versionNames()
-	case crdAPIVersionV1beta1:
-		// if .spec.version exists, return that version (old format)
-		version, found, err := unstructured.NestedString(crd.object.Object, "spec", "version")
-		if err != nil {
-			return nil, fmt.Errorf("unable to read crd .spec.version: %w", err)
-		}
-
-		if found {
-			return []string{version}, nil
-		}
-
-		return crd.versionNames()
 	default:
 		return nil, fmt.Errorf("crd with API version '%s' is not supported", apiVersion)
 	}
@@ -92,12 +79,9 @@ func (crd *CustomResourceDefinitionTool) Version(version string) (CustomResource
 	switch crd.object.GetAPIVersion() {
 	case crdAPIVersionV1:
 		return crd.v1Version(version)
-	case crdAPIVersionV1beta1:
-		return crd.v1beta1Version(version)
 	default:
 		return CustomResourceDefinitionVersion{}, fmt.Errorf("crd with API version '%s' is not supported", version)
 	}
-
 }
 
 func (crd *CustomResourceDefinitionTool) v1Version(version string) (CustomResourceDefinitionVersion, error) {
@@ -128,25 +112,6 @@ func (crd *CustomResourceDefinitionTool) v1Version(version string) (CustomResour
 	}
 
 	return CustomResourceDefinitionVersion{}, fmt.Errorf("unable to find version '%s'", version)
-}
-
-func (crd *CustomResourceDefinitionTool) v1beta1Version(version string) (CustomResourceDefinitionVersion, error) {
-	raw, _, err := unstructured.NestedSlice(crd.object.Object, "spec", "additionalPrinterColumns")
-	if err != nil {
-		return CustomResourceDefinitionVersion{}, fmt.Errorf("unable to read crd .spec.additionalPrinterColumns: %w", err)
-	}
-
-	columns, err := crdV1beta1PrinterColumns(raw)
-	if err != nil {
-		return CustomResourceDefinitionVersion{}, fmt.Errorf("collect CRD printer columns: %w", err)
-	}
-
-	customResourceDefinitionVersion := CustomResourceDefinitionVersion{
-		Version:        version,
-		PrinterColumns: columns,
-	}
-	return customResourceDefinitionVersion, nil
-
 }
 
 func (crd *CustomResourceDefinitionTool) versionNames() ([]string, error) {
@@ -200,32 +165,6 @@ func crdV1PrinterColumns(in interface{}) ([]CustomResourceDefinitionPrinterColum
 			Type:        mapString(obj, "type"),
 			Description: mapString(obj, "description"),
 			JSONPath:    mapString(obj, "jsonPath"),
-		}
-		columns = append(columns, column)
-	}
-
-	return columns, nil
-}
-
-func crdV1beta1PrinterColumns(in interface{}) ([]CustomResourceDefinitionPrinterColumn, error) {
-	if in == nil {
-		return []CustomResourceDefinitionPrinterColumn{}, nil
-	}
-
-	rawList, ok := in.([]interface{})
-	if !ok {
-		return nil, fmt.Errorf("unknown format for additional printer columns (%T)", in)
-	}
-
-	var columns []CustomResourceDefinitionPrinterColumn
-	for i := range rawList {
-		obj := rawList[i].(map[string]interface{})
-
-		column := CustomResourceDefinitionPrinterColumn{
-			Name:        mapString(obj, "name"),
-			Type:        mapString(obj, "type"),
-			Description: mapString(obj, "description"),
-			JSONPath:    mapString(obj, "JSONPath"),
 		}
 		columns = append(columns, column)
 	}

@@ -4,7 +4,7 @@ import {
   NodeSingular,
 } from 'cytoscape';
 import cytoscape from 'cytoscape';
-import { isFunction } from 'rxjs/internal-compatibility';
+const isFunction = (x: any): x is Function => typeof x === 'function';
 
 export interface OctantLayoutOptions
   extends BaseLayoutOptions,

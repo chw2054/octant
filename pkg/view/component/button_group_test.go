@@ -1,7 +1,7 @@
 package component
 
 import (
-	"io/ioutil"
+	"os"
 	"path/filepath"
 	"testing"
 
@@ -36,7 +36,7 @@ func Test_ButtonGroup_Marshal(t *testing.T) {
 			}
 			require.NoError(t, err)
 
-			expected, err := ioutil.ReadFile(filepath.Join("testdata", test.expectedFile))
+			expected, err := os.ReadFile(filepath.Join("testdata", test.expectedFile))
 			require.NoError(t, err)
 
 			assert.JSONEq(t, string(expected), string(got))

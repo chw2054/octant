@@ -1,4 +1,4 @@
-// +build embedded
+//go:build embedded
 
 package web
 

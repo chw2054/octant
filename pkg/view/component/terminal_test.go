@@ -6,7 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 package component
 
 import (
-	"io/ioutil"
+	"os"
 	"path/filepath"
 	"testing"
 
@@ -25,7 +25,7 @@ func TestTerminal_Marshal(t *testing.T) {
 	actual, err := json.Marshal(input)
 	assert.NoError(t, err)
 
-	expected, err := ioutil.ReadFile(filepath.Join("testdata", "terminal.json"))
+	expected, err := os.ReadFile(filepath.Join("testdata", "terminal.json"))
 	assert.NoError(t, err)
 
 	assert.JSONEq(t, string(expected), string(actual))

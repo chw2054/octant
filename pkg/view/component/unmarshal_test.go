@@ -6,7 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 package component
 
 import (
-	"io/ioutil"
+	"os"
 	"path/filepath"
 	"testing"
 
@@ -452,7 +452,7 @@ func Test_unmarshal(t *testing.T) {
 						},
 						"8682460a-29b5-11e9-b356-42010a8000e5": Node{
 							Name:       "nginx-deployment-56c74bb7cd",
-							APIVersion: "extensions/v1beta1",
+							APIVersion: "apps/v1",
 							Kind:       "ReplicaSet",
 							Status:     "ok",
 							Path:       NewLink("", "nginx-deployment-56c74bb7cd", "/overview/namespace/default/workloads/replica-sets/nginx-deployment-56c74bb7cd"),
@@ -765,7 +765,7 @@ func Test_unmarshal(t *testing.T) {
 
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
-			configData, err := ioutil.ReadFile(filepath.Join("testdata", tc.configFile))
+			configData, err := os.ReadFile(filepath.Join("testdata", tc.configFile))
 			require.NoError(t, err)
 
 			to := TypedObject{

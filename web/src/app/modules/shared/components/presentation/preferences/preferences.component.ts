@@ -7,7 +7,7 @@ import {
   SimpleChanges,
 } from '@angular/core';
 import '@cds/core/modal/register.js';
-import { AbstractControl, FormBuilder, FormGroup } from '@angular/forms';
+import { AbstractControl, UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
 import {
   Condition,
   Operation,
@@ -87,7 +87,7 @@ export class PreferencesComponent implements OnChanges {
   @Output()
   reset = new EventEmitter<void>();
 
-  form: FormGroup = new FormGroup({});
+  form: UntypedFormGroup = new UntypedFormGroup({});
 
   controls: { [key: string]: AbstractControl } = {};
   conditions: { [key: string]: Condition[] } = {};
@@ -96,7 +96,7 @@ export class PreferencesComponent implements OnChanges {
 
   trackByIdentity = trackByIdentity;
 
-  constructor(private fb: FormBuilder) {}
+  constructor(private fb: UntypedFormBuilder) {}
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes.preferences && !changes.preferences.currentValue) {

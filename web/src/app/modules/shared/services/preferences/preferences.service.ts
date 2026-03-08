@@ -17,7 +17,6 @@ import { PreferencesEntry } from './preferences.entry';
   providedIn: 'root',
 })
 export class PreferencesService implements OnDestroy {
-  private electronStore: any;
   private kubeConfigPathText: string;
   private kubeConfigFullPath: string;
 
@@ -26,10 +25,6 @@ export class PreferencesService implements OnDestroy {
     new BehaviorSubject<boolean>(false);
 
   constructor(private themeService: ThemeService) {
-    if (this.isElectron()) {
-      const Store = window.require('electron-store');
-      this.electronStore = new Store();
-    }
 
     this.preferences.set(
       'navigation.collapsed',
@@ -99,7 +94,7 @@ export class PreferencesService implements OnDestroy {
 
   setStoredValue(key: string, value: any) {
     if (this.isElectron()) {
-      this.electronStore.set(key, value);
+      window.octantElectron.storeSet(key, value);
     } else {
       localStorage.setItem(key, value);
     }
@@ -107,19 +102,14 @@ export class PreferencesService implements OnDestroy {
 
   getStoredValue(key: string, defaultValue: any) {
     if (this.isElectron()) {
-      return this.electronStore.get(key, defaultValue);
+      return window.octantElectron.storeGet(key, defaultValue);
     } else {
       return localStorage.getItem(key) || defaultValue;
     }
   }
 
   isElectron(): boolean {
-    if (typeof process === 'undefined') {
-      return false;
-    }
-    return (
-      process && process.versions && process.versions.electron !== undefined
-    );
+    return !!(window as any).octantElectron?.isElectron;
   }
 
   public preferencesChanged(update: Preferences) {
@@ -135,8 +125,7 @@ export class PreferencesService implements OnDestroy {
     this.updateTheme();
 
     if (this.isElectron() && notificationRequired) {
-      const ipcRenderer = window.require('electron').ipcRenderer;
-      ipcRenderer.send('preferences', 'changed');
+      window.octantElectron.sendPreferencesChanged();
     }
   }
 

@@ -8,7 +8,6 @@ package localcontent_test
 import (
 	"context"
 	"io"
-	"io/ioutil"
 	"os"
 	"path/filepath"
 	"testing"
@@ -115,7 +114,7 @@ func withLocalContent(t *testing.T, fn func(lc *localcontent.LocalContent)) {
 }
 
 func initLocalContent(t *testing.T) *localcontent.LocalContent {
-	dir, err := ioutil.TempDir("", "")
+	dir, err := os.MkdirTemp("", "")
 	require.NoError(t, err)
 
 	_, err = copyFile(filepath.Join("localdata", "table.json"),

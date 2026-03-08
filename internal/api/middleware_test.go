@@ -8,7 +8,7 @@ package api
 import (
 	"context"
 	"fmt"
-	"io/ioutil"
+	"io"
 	"net/http"
 	"net/http/httptest"
 	"testing"
@@ -107,7 +107,7 @@ func Test_rebindHandler(t *testing.T) {
 			require.NoError(t, err)
 
 			if tc.errorMessage != "" {
-				message, err := ioutil.ReadAll(res.Body)
+				message, err := io.ReadAll(res.Body)
 				require.NoError(t, err)
 				require.Equal(t, tc.errorMessage, string(message))
 			}

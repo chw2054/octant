@@ -10,7 +10,6 @@ import (
 	"context"
 	"fmt"
 	"io"
-	"io/ioutil"
 	"net/http"
 	"net/http/httptest"
 	"net/url"
@@ -175,7 +174,7 @@ func TestNewProxiedFrontend(t *testing.T) {
 }
 
 func readFromCloser(t *testing.T, rc io.ReadCloser) []byte {
-	data, err := ioutil.ReadAll(rc)
+	data, err := io.ReadAll(rc)
 	require.NoError(t, err)
 	return data
 }

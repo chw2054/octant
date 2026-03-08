@@ -8,7 +8,7 @@ package kubernetes
 
 import (
 	"bytes"
-	"io/ioutil"
+	"os"
 	"path/filepath"
 	"testing"
 
@@ -24,7 +24,7 @@ import (
 )
 
 func TestReadObject(t *testing.T) {
-	data, err := ioutil.ReadFile(filepath.Join("testdata", "deployment.yaml"))
+	data, err := os.ReadFile(filepath.Join("testdata", "deployment.yaml"))
 	require.NoError(t, err)
 
 	r := bytes.NewReader(data)

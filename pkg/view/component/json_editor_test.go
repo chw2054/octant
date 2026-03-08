@@ -6,7 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 package component
 
 import (
-	"io/ioutil"
+	"os"
 	"path/filepath"
 	"testing"
 
@@ -41,7 +41,7 @@ func TestJSONEditor_MarshalJSON(t *testing.T) {
 			}
 			require.NoError(t, err)
 
-			expected, err := ioutil.ReadFile(filepath.Join("testdata", test.expectedFile))
+			expected, err := os.ReadFile(filepath.Join("testdata", test.expectedFile))
 			require.NoError(t, err)
 
 			assert.JSONEq(t, string(expected), string(got))

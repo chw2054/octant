@@ -1,7 +1,7 @@
 package component
 
 import (
-	"io/ioutil"
+	"os"
 	"path"
 	"testing"
 
@@ -82,7 +82,7 @@ func TestTableTow_ExpandableDetail_Marshal(t *testing.T) {
 			if isErr != tc.isErr {
 				t.Fatalf("Unexpected error: %v", err)
 			}
-			expected, err := ioutil.ReadFile(path.Join("testdata", tc.expectedPath))
+			expected, err := os.ReadFile(path.Join("testdata", tc.expectedPath))
 			require.NoError(t, err)
 			assert.JSONEq(t, string(expected), string(actual))
 		})

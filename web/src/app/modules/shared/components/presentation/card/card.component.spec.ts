@@ -7,7 +7,7 @@ import {
 
 import { CardComponent } from './card.component';
 import { Action, CardView, TextView } from '../../../models/content';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
 import { ViewService } from '../../../services/view/view.service';
 import { viewServiceStub } from 'src/app/testing/view-service.stub';
 import { SharedModule } from '../../../shared.module';
@@ -24,7 +24,7 @@ describe('CardComponent', () => {
   let fixture: ComponentFixture<CardComponent>;
   let formComponent: FormComponent;
   let formFixture: ComponentFixture<FormComponent>;
-  const formBuilder: FormBuilder = new FormBuilder();
+  const formBuilder: UntypedFormBuilder = new UntypedFormBuilder();
 
   const action: Action = {
     name: 'actionName',
@@ -40,7 +40,7 @@ describe('CardComponent', () => {
         declarations: [EditorComponent, OverlayScrollbarsComponent],
         imports: [SharedModule, OverlayscrollbarsModule],
         providers: [
-          { provide: FormBuilder, useValue: formBuilder },
+          { provide: UntypedFormBuilder, useValue: formBuilder },
           { provide: ViewService, useValue: viewServiceStub },
           { provide: WindowToken, useFactory: windowProvider },
         ],
@@ -97,7 +97,7 @@ describe('CardComponent', () => {
   });
 
   it('should submit action', () => {
-    const formGroup: FormGroup = formBuilder.group({
+    const formGroup: UntypedFormGroup = formBuilder.group({
       formGroupExample: 'justForTest',
     });
 

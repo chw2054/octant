@@ -15,7 +15,7 @@ import {
   ViewChild,
 } from '@angular/core';
 
-import cytoscape, { NodeCollection, SingularData, Stylesheet } from 'cytoscape';
+import cytoscape, { NodeCollection, NodeSingular, StylesheetCSS } from 'cytoscape';
 import dagre from 'cytoscape-dagre';
 import nodeHtmlLabel from 'cytoscape-node-html-label';
 
@@ -30,7 +30,7 @@ nodeHtmlLabel(cytoscape);
 export class CytoscapeComponent implements OnChanges, OnDestroy {
   @ViewChild('cy', { static: true }) private cy: ElementRef;
   @Input() public elements: any;
-  @Input() public style: Stylesheet[];
+  @Input() public style: StylesheetCSS[];
   @Input() public layout: any;
   @Input() public zoom: any;
   @Input() public selectedNodeId: string;
@@ -84,7 +84,7 @@ export class CytoscapeComponent implements OnChanges, OnDestroy {
     this.instance.on('tap', 'node', e => {
       const currentTapStamp = e.timeStamp;
       const msFromLastTap = currentTapStamp - this.previousTapStamp;
-      const node: SingularData = e.target;
+      const node: NodeSingular = e.target;
 
       if (msFromLastTap < this.doubleClickDelay) {
         localDoubleClick.emit(node.data());

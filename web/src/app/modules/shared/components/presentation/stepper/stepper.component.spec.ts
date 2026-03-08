@@ -5,7 +5,7 @@ import {
   waitForAsync,
 } from '@angular/core/testing';
 import { StepperComponent } from './stepper.component';
-import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
+import { UntypedFormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { StepperView } from '../../../models/content';
 import {
   BrowserAnimationsModule,
@@ -18,7 +18,7 @@ import { ActionService } from '../../../services/action/action.service';
 describe('StepperComponent', () => {
   let component: StepperComponent;
   let fixture: ComponentFixture<StepperComponent>;
-  const formBuilder: FormBuilder = new FormBuilder();
+  const formBuilder: UntypedFormBuilder = new UntypedFormBuilder();
 
   const mockActionService: ActionService = mock(ActionService);
 
@@ -55,7 +55,7 @@ describe('StepperComponent', () => {
           NoopAnimationsModule,
         ],
         providers: [
-          { provide: FormBuilder, useValue: formBuilder },
+          { provide: UntypedFormBuilder, useValue: formBuilder },
           {
             provide: ActionService,
             useValue: instance(mockActionService),

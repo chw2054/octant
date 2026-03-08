@@ -9,7 +9,6 @@ import (
 	"context"
 	"fmt"
 	"io"
-	"io/ioutil"
 	"net/http"
 	"net/http/httptest"
 	"net/url"
@@ -126,7 +125,7 @@ func TestAPI_routes(t *testing.T) {
 				require.NoError(t, res.Body.Close())
 			}()
 
-			data, err := ioutil.ReadAll(res.Body)
+			data, err := io.ReadAll(res.Body)
 			require.NoError(t, err)
 
 			if tc.expectedContent != "" {

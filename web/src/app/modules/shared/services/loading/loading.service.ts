@@ -7,7 +7,7 @@ import { Injectable } from '@angular/core';
 import { BehaviorSubject, combineLatest, merge, Observable, timer } from 'rxjs';
 import {
   distinctUntilChanged,
-  mapTo,
+  map,
   startWith,
   takeUntil,
 } from 'rxjs/operators';
@@ -28,9 +28,9 @@ export class LoadingService {
     const loadingTimer = timer(after).pipe(takeUntil(watch));
     const holdTimer = timer(after + atLeast);
 
-    return merge<boolean>(
-      loadingTimer.pipe(mapTo(true)),
-      combineLatest([watch, holdTimer]).pipe(mapTo(false))
+    return merge(
+      loadingTimer.pipe(map(() => true)),
+      combineLatest([watch, holdTimer]).pipe(map(() => false))
     ).pipe(startWith(false), distinctUntilChanged());
   }
 }

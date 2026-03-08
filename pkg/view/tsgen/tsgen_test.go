@@ -6,7 +6,7 @@
 package tsgen
 
 import (
-	"io/ioutil"
+	"os"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -102,7 +102,7 @@ func clean(b []byte) string {
 }
 
 func assertTemplate(t *testing.T, wantFile string, got []byte) {
-	want, err := ioutil.ReadFile(filepath.Join("testdata", wantFile))
+	want, err := os.ReadFile(filepath.Join("testdata", wantFile))
 	require.NoError(t, err)
 
 	require.Equal(t, clean(want), clean(got))

@@ -3,20 +3,20 @@
     "sourceMap": true,
     "declaration": false,
     "moduleResolution": "node",
+    "module": "commonjs",
     "experimentalDecorators": true,
-    "target": "es5",
+    "target": "es2020",
     "types": [
       "node"
     ],
     "lib": [
-      "es2017",
-      "es2016",
-      "es2015",
+      "es2020",
       "dom"
     ]
   },
   "include": [
-    "main.ts"
+    "main.ts",
+    "electron/**/*.ts"
   ],
   "exclude": [
     "node_modules",

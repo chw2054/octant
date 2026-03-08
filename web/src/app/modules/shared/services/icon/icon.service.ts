@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: Apache-2.0
 //
 import { Injectable } from '@angular/core';
+import '@cds/core/icon/register.js';
+import { ClarityIcons } from '@cds/core/icon';
 
 export interface IconAble {
   iconName?: string;
@@ -19,11 +21,8 @@ export class IconService {
       return '';
     }
 
-    // tslint:disable:no-string-literal
-    const clarityIcons = window['ClarityIcons'];
-
-    if (!clarityIcons.has(item.iconName)) {
-      clarityIcons.add({ [item.iconName]: item.iconSource });
+    if (!ClarityIcons.registry[item.iconName]) {
+      ClarityIcons.addIcons([item.iconName, item.iconSource]);
     }
 
     return item.iconName;

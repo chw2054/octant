@@ -10,7 +10,7 @@ import (
 	"context"
 	"encoding/base64"
 	"fmt"
-	"io/ioutil"
+	"io"
 	"net"
 	"net/http"
 	"net/http/httptest"
@@ -370,7 +370,7 @@ type streamingEvent struct {
 }
 
 func tempFile(contents []byte) *os.File {
-	tmpFile, _ := ioutil.TempFile("", "")
+	tmpFile, _ := os.CreateTemp("", "")
 	tmpFile.Write(contents)
 	tmpFile.Close()
 	return tmpFile
@@ -499,7 +499,7 @@ func readNextMessage(conn *websocket.Conn) ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
-	msgBytes, err := ioutil.ReadAll(reader)
+	msgBytes, err := io.ReadAll(reader)
 	if err != nil {
 		return nil, err
 	}

@@ -42,8 +42,8 @@
               "src/favicon.ico",
               "src/assets",
               {
-                "glob": "clr-ui-dark.min.css",
-                "input": "node_modules/@clr/ui",
+                "glob": "theme.dark.min.css",
+                "input": "node_modules/@cds/core/styles",
                 "output": "assets/css"
               },
               {
@@ -58,8 +58,7 @@
               }
             ],
             "styles": [
-              "node_modules/@clr/icons/clr-icons.min.css",
-              "node_modules/@clr/ui/clr-ui-dark.min.css",
+              "node_modules/@cds/core/global.min.css",
               "node_modules/@clr/ui/clr-ui.min.css",
               "src/styles.scss"
             ],
@@ -69,8 +68,7 @@
               ]
             },
             "scripts": [
-              "node_modules/@webcomponents/custom-elements/custom-elements.min.js",
-              "node_modules/@clr/icons/clr-icons.min.js"
+              "node_modules/@webcomponents/custom-elements/custom-elements.min.js"
             ],
             "vendorChunk": true,
             "extractLicenses": false,
@@ -119,19 +117,19 @@
         "serve": {
           "builder": "@angular-devkit/build-angular:dev-server",
           "options": {
-            "browserTarget": "octant:build",
-            "disableHostCheck": true
+            "disableHostCheck": true,
+            "buildTarget": "octant:build"
           },
           "configurations": {
             "production": {
-              "browserTarget": "octant:build:production"
+              "buildTarget": "octant:build:production"
             }
           }
         },
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "browserTarget": "octant:build"
+            "buildTarget": "octant:build"
           }
         },
         "test": {
@@ -203,6 +201,5 @@
         }
       }
     }
-  },
-  "defaultProject": "octant"
+  }
 }

@@ -6,7 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 package component_test
 
 import (
-	"io/ioutil"
+	"os"
 	"path/filepath"
 	"testing"
 
@@ -38,7 +38,7 @@ func Test_Labels_Marshal(t *testing.T) {
 			got, err := json.Marshal(tc.input)
 			require.NoError(t, err)
 
-			expected, err := ioutil.ReadFile(filepath.Join("testdata", tc.expectedPath))
+			expected, err := os.ReadFile(filepath.Join("testdata", tc.expectedPath))
 			require.NoError(t, err)
 
 			assert.JSONEq(t, string(expected), string(got))
@@ -65,7 +65,7 @@ func Test_Labels_filter(t *testing.T) {
 	got, err := input.MarshalJSON()
 	require.NoError(t, err)
 
-	expected, err := ioutil.ReadFile(filepath.Join("testdata", "labels_filtered.json"))
+	expected, err := os.ReadFile(filepath.Join("testdata", "labels_filtered.json"))
 	require.NoError(t, err)
 
 	assert.JSONEq(t, string(expected), string(got))

@@ -8,7 +8,7 @@ package plugin
 import (
 	"context"
 	"fmt"
-	"io/ioutil"
+	"os"
 	"path"
 	"sync"
 
@@ -125,7 +125,7 @@ func NewJSPlugin(ctx context.Context, pluginPath string, dashboardClientFactory 
 	loop.RunOnLoop(func(vm *goja.Runtime) {
 		var err error
 
-		buf, err := ioutil.ReadFile(pluginPath)
+		buf, err := os.ReadFile(pluginPath)
 		if err != nil {
 			errCh <- fmt.Errorf("reading script: %w", err)
 		}

@@ -6,7 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 package component
 
 import (
-	"io/ioutil"
+	"os"
 	"path"
 	"testing"
 
@@ -47,7 +47,7 @@ func Test_Signpost_Marshal(t *testing.T) {
 				t.Fatalf("UnExpected error: %v", err)
 			}
 
-			expected, err := ioutil.ReadFile(path.Join("testdata", tc.expectedPath))
+			expected, err := os.ReadFile(path.Join("testdata", tc.expectedPath))
 			require.NoError(t, err)
 			assert.JSONEq(t, string(expected), string(actual))
 		})

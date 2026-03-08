@@ -9,7 +9,6 @@ import (
 	"context"
 	"encoding/base64"
 	"fmt"
-	"io/ioutil"
 	"os"
 	"path"
 	"sync/atomic"
@@ -111,7 +110,7 @@ func (l *LoadingManager) UploadKubeConfig(state octant.State, payload action.Pay
 		return err
 	}
 
-	tempFile, err := ioutil.TempFile(tempDir, "kubeconfig")
+	tempFile, err := os.CreateTemp(tempDir, "kubeconfig")
 	if err != nil {
 		return err
 	}

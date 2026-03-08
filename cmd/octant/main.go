@@ -6,9 +6,6 @@ SPDX-License-Identifier: Apache-2.0
 package main
 
 import (
-	"math/rand"
-	"time"
-
 	"github.com/vmware-tanzu/octant/internal/commands"
 )
 
@@ -18,10 +15,6 @@ var (
 	gitCommit = "(dev-commit)"
 	buildTime = "(dev-buildtime)"
 )
-
-func init() {
-	rand.Seed(time.Now().UnixNano())
-}
 
 func main() {
 	commands.Execute(version, gitCommit, buildTime)
